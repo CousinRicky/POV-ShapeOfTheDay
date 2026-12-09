@@ -1,4 +1,4 @@
-/* shapeoftheday.inc version 2.2-alpha.20261121  2026-Nov-22
+/* shapeoftheday.inc version 2.2-alpha.20261208  2026-Dec-08
  * Persistence of Vision Raytracer scene description include file
  * A proposed POV-Ray Object Collection module
  *
@@ -18,7 +18,7 @@
  * visit https://www.gnu.org/licenses/lgpl-3.0.html for the text
  * of the GNU Lesser General Public License version 3.
  *
- * Version 2.2-alpha.20261121  2026-Nov-22
+ * Version 2.2-alpha.20261208  2026-Dec-08
  *
  * See shapeoftheday_history.txt for development history.
  *
@@ -28,7 +28,7 @@
 #ifndef (ShapeOfTheDay_Inc_Temp) #declare ShapeOfTheDay_Inc_Temp = version;
 #version max (3.5, min (3.8, version)); // Bracket the POV version.
 #declare SHAPEOFTHEDAY_VERSION = 2.2;
-#declare SOTD__S_INCV = "-alpha.20261121"
+#declare SOTD__S_INCV = "-alpha.20261208"
 
 #declare SHAPEOFTHEDAY_S_VERSION = concat
 ( str (floor (SHAPEOFTHEDAY_VERSION * 10) / 10, 0, 1),
@@ -116,7 +116,8 @@
 //----------------- lighting and colors --------------------
 
 // Light-and-shadow adjustments:
-#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.975);
+//@@#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.975);
+#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.66);
 #declare SOTD__FAKE_FOREST_SHADE = (sotd__Debug_shade? 1: 0.55);
 
 // Diffuse 1.0 pigment colors:
@@ -124,7 +125,8 @@
 #declare SOTD__C_BROADLEAF = Sotd__C2V (CHSV2RGB (<92, 0.80, 0.12>));
 #declare SOTD__C_CONIFER = Sotd__C2V (CHSV2RGB (<115, 0.65, 0.08>));
 #declare SOTD__C_GRASS = Sotd__C2V (CHSV2RGB (<91, 0.80, 0.18>));
-#declare SOTD__C_DIRT = Sotd__C2V (CHSV2RGB (<23, 0.75, 0.12>));
+#declare SOTD__C_BROWN = Sotd__C2V (CHSV2RGB (<23, 0.75, 0.14>));
+#declare SOTD__C_DIRT = Sotd__C2V (CHSV2RGB (<23, 0.75, 0.10>));
 #declare SOTD__C_BRICK = <0.6, 0.15, 0.15> * 0.6; //brick pigment default
 #declare SOTD__C_MORTAR = <0.5, 0.5, 0.5> * 0.6; //brick pigment default
 
@@ -1004,10 +1006,11 @@
     #end
     #local sotd_c_Wallpaper = sotd_c_Wallpaper / 1000;
     #ifndef (sotd_Wall)
-      #local sotd_hsv_Wp = CRGB2HSV (sotd_c_Wallpaper);
+     //@@ #local sotd_hsv_Wp = CRGB2HSV (sotd_c_Wallpaper);
 /*@@      #declare sotd_Wall =
         Sotd_Encode__color (sotd_hsv_Wp.x, sotd_hsv_Wp.y, sotd_hsv_Wp.z);*/
-      #declare sotd_Wall = Sotd_Encode_HSV (sotd_hsv_Wp);
+     //@@ #declare sotd_Wall = Sotd_Encode_HSV (sotd_hsv_Wp);
+      #declare sotd_Wall = Sotd_Encode_color (sotd_c_Wallpaper);
       #if (sotd_Debug >= 1)
         #debug "ShapeOfTheDay: sotd_Wall is estimated from sotd_p_Wall.\n"
       #end
@@ -3800,7 +3803,8 @@ Sotd__Get_settings (no) //Check settings immediately upon #include.
     #local sotd_t_Grass = texture
     { pigment { rgb SOTD__C_GRASS }
       finish { sotd__f_Ground1 }
-      normal { bumps 1.25 warp { turbulence 0.5 omega 1 } scale 0.05 }
+      //@@normal { bumps 1.25 warp { turbulence 0.5 omega 1 } scale 0.05 }
+      normal { bumps 3.5 warp { turbulence 0.5 omega 1 } scale 0.01 }
     }
     #local sotd_yPlain =
       (sotd_Setting < SOTD_OUTDOOR_PATIO? 0: -SOTD__HFOUNDATION);
