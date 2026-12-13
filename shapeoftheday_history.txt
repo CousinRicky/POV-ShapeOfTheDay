@@ -374,5 +374,7 @@ Vers.  Date         Comments
        2026-Nov-22  Sotd__Encode_color() is moved to shapeoftheday_ref.inc,
                     modified, renamed to Sotd_Encode_HSV(), and documented.
        2026-Nov-22  Sotd_Encode_color() is created to encode RGB to hhhsss.vvv.
-2.2    20??-???-??  The grass texture is darkened to better account for shadows
-                    among the blades.
+       2026-Dec-13  Bug fix: the self-shadowing factor is applied to the grass
+                    color.
+2.2    20??-???-??  The grass self-shadowing factor is darkened, based on tests
+                    with physically-modeled grass.

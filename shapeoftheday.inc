@@ -1,4 +1,4 @@
-/* shapeoftheday.inc version 2.2-alpha.20261208  2026-Dec-08
+/* shapeoftheday.inc version 2.2-alpha.20261213  2026-Dec-13
  * Persistence of Vision Raytracer scene description include file
  * A proposed POV-Ray Object Collection module
  *
@@ -18,7 +18,7 @@
  * visit https://www.gnu.org/licenses/lgpl-3.0.html for the text
  * of the GNU Lesser General Public License version 3.
  *
- * Version 2.2-alpha.20261208  2026-Dec-08
+ * Version 2.2-alpha.20261213  2026-Dec-13
  *
  * See shapeoftheday_history.txt for development history.
  *
@@ -28,7 +28,7 @@
 #ifndef (ShapeOfTheDay_Inc_Temp) #declare ShapeOfTheDay_Inc_Temp = version;
 #version max (3.5, min (3.8, version)); // Bracket the POV version.
 #declare SHAPEOFTHEDAY_VERSION = 2.2;
-#declare SOTD__S_INCV = "-alpha.20261208"
+#declare SOTD__S_INCV = "-alpha.20261213"
 
 #declare SHAPEOFTHEDAY_S_VERSION = concat
 ( str (floor (SHAPEOFTHEDAY_VERSION * 10) / 10, 0, 1),
@@ -116,8 +116,7 @@
 //----------------- lighting and colors --------------------
 
 // Light-and-shadow adjustments:
-//@@#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.975);
-#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.66);
+#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.88);
 #declare SOTD__FAKE_FOREST_SHADE = (sotd__Debug_shade? 1: 0.55);
 
 // Diffuse 1.0 pigment colors:
@@ -408,19 +407,6 @@
 #end
 
 /***********************************************************
- * Converts HSV values to input format, hhhsss.vvv.  sss and
- * vvv each have an implied decimal point after the first digit.
-
-#macro Sotd__Encode_color (Hue, Sat, Value)
-  #local sotd_Hue = mod (Hue + 0.5, 360);
-  #if (sotd_Hue < 0) #local sotd_Hue = sotd_Hue + 360; #end
-  (   floor (sotd_Hue) * 1000
-    + floor (min (max (Sat, 0),1) * 100 + 0.5)
-    + min (max (Value * 0.1, 0), 0.999)
-  )
-#end @@*/
-
-/***********************************************************
  * Converts HSV values or an illuminant code to input format,
  * hhhsss.vvv or -iii.lll.  lll, sss, and vvv each have an
  * implied decimal point after the first digit.
@@ -430,7 +416,6 @@
   #if (sotd_I < SOTD__NILLUMS)
     ceil (Code) - min (max (Value * 0.1, 0), 0.999) // standard illuminant
   #else
-   //@@ Sotd__Encode_color (Hue, Sat, Value) // HSV
     Sotd_Encode_HSV (<Hue, Sat, Value>) // HSV
   #end
 )
@@ -1006,10 +991,6 @@
     #end
     #local sotd_c_Wallpaper = sotd_c_Wallpaper / 1000;
     #ifndef (sotd_Wall)
-     //@@ #local sotd_hsv_Wp = CRGB2HSV (sotd_c_Wallpaper);
-/*@@      #declare sotd_Wall =
-        Sotd_Encode__color (sotd_hsv_Wp.x, sotd_hsv_Wp.y, sotd_hsv_Wp.z);*/
-     //@@ #declare sotd_Wall = Sotd_Encode_HSV (sotd_hsv_Wp);
       #declare sotd_Wall = Sotd_Encode_color (sotd_c_Wallpaper);
       #if (sotd_Debug >= 1)
         #debug "ShapeOfTheDay: sotd_Wall is estimated from sotd_p_Wall.\n"
@@ -3801,9 +3782,8 @@ Sotd__Get_settings (no) //Check settings immediately upon #include.
       finish { sotd__f_Ground1 }
     }
     #local sotd_t_Grass = texture
-    { pigment { rgb SOTD__C_GRASS }
+    { pigment { rgb SOTD__C_GRASS * SOTD__GRASS_SHADE }
       finish { sotd__f_Ground1 }
-      //@@normal { bumps 1.25 warp { turbulence 0.5 omega 1 } scale 0.05 }
       normal { bumps 3.5 warp { turbulence 0.5 omega 1 } scale 0.01 }
     }
     #local sotd_yPlain =
