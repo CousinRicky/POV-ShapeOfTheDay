@@ -43,20 +43,24 @@ that creates prefabricated virtual environments in which one can showcase or exa
       <li><a href="#positioning">Object positioning parameters</a>
       <li><a href="#misc">Miscellaneous parameters</a>
      </ul>
-    <li><a href="#calculated">Calculated values</a>
    </ul>
   </td> <td>
    <ul>
+    <li><a href="#calculated">Calculated values</a>
     <li><a href="#macros">Macros</a>
      <ul>
       <li><a href="#Sotd_Color">Sotd_Color, Sotd_Colour</a>
       <li><a href="#Sotd_Encode_color">Sotd_Encode_color, Sotd_Encode_colour</a>
+      <li><a href="#Sotd_Encode_HSL">Sotd_Encode_HSL</a>
       <li><a href="#Sotd_Encode_HSV">Sotd_Encode_HSV</a>
       <li><a href="#Sotd_Position">Sotd_Position</a>
       <li><a href="#Sotd_Position_std">Sotd_Position_std</a>
       <li><a href="#Sotd_Setup">Sotd_Setup</a>
       <li><a href="#Sotd_SunPos">Sotd_SunPos</a>
      </ul>
+   </ul>
+  </td> <td>
+   <ul>
     <li><a href="#reference">Reference codes</a>
      <ul>
       <li><a href="#ref_projection">Camera projection codes</a>
@@ -1498,6 +1502,34 @@ Sotd_Setup (no)
 
 <p><a href="#toc">Table of contents</a>
 
+<h3 id="Sotd_Encode_HSL">Sotd_Encode_HSL (hsl_Color)</h3>
+
+<p>If you have no need to set color parameters on the command line,
+you may use this macro to convert an HSL color into ShapeOfTheDay’s expected <var>hhhsss.vvv</var> input format.
+
+<p>This macro is defined in <code>shapeoftheday_ref.inc</code>.
+It should be used prior to including <code>shapeoftheday.inc</code>,
+to avoid <code>shapeoftheday.inc</code> using incorrect defaults for <a href="#auxiliary">auxiliary parameters.</a>
+
+<h4>Argument</h4>
+<table>
+ <tr><th>Formal Parameter</th> <th>Type</th> <th>Description</th></tr>
+ <tr>
+  <td><code>hsl_Color</code></td>
+  <td>3-D vector</td>
+  <td>The color in HSL format. Any filter and transmit components are discarded.</td>
+ </tr>
+</table>
+
+<h4>Example</h4>
+<pre>#include "shapeoftheday_ref.inc"
+#declare sotd_Check2 = Sotd_Encode_HSL (&lt;55, 1.0, 0.7>); <span class="comment">// light yellow floor tiles</span>
+#include "shapeoftheday.inc"
+Sotd_Setup (no)
+</pre>
+
+<p><a href="#toc">Table of contents</a>
+
 <h3 id="Sotd_Encode_HSV">Sotd_Encode_HSV (hsv_Color)</h3>
 
 <p>If you have no need to set color parameters on the command line,
@@ -2096,8 +2128,8 @@ See file <a href="shapeoftheday_history.txt"><code>shapeoftheday_history.txt</co
    </ul>
   </td>
  </tr><tr>
-  <td>2.2-&alpha;.20261213</td>
-  <td>2026 November 22</td>
+  <td>2.2-&alpha;.20261224</td>
+  <td>2026 December 24</td>
   <td>
    <ul>
     <li>Macros are added to convert colors to <var>hhhsss.vvv</var> format.

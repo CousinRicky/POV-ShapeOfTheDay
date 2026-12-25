@@ -1,4 +1,4 @@
-/* shapeoftheday_ref.inc version 2.2-alpha.20261121  2026-Nov-22
+/* shapeoftheday_ref.inc version 2.2-alpha.20261224  2026-Dec-24
  * Persistence of Vision Raytracer scene description include file
  * Proposed for the POV-Ray Object Collection
  *
@@ -26,7 +26,8 @@
  * 2.1.1  2025-Oct-04  The license is upgraded to LGPL 3.
  *        2026-Nov-22  The HSV to hhhsss.vvv macro from shapeoftheday.inc is
  *                     moved to this file and renamed to Sotd_Encode_HSV().
- * 2.2    2026-Nov-22  Sotd_Encode_Color() is added to encode RGB to hhhsss.vvv.
+ *        2026-Nov-22  Sotd_Encode_Color() is added to encode RGB to hhhsss.vvv.
+ * 2.2    2026-Dec-24  Sotd_Encode_HSL() is added to encode HSL to hhhsss.vvv.
  *
  * Implementation note: due to POV-Ray namespace scope leakage, local variables
  * and function parameters (other than x, y, and z) *must* be prefixed.
@@ -152,6 +153,10 @@ global_settings
 
 #macro Sotd_Encode_colour (Colour)
   Sotd_Encode_HSV (CRGB2HSV (Colour))
+#end
+
+#macro Sotd_Encode_HSL (hsl_Color)
+  Sotd_Encode_HSV (CRGB2HSV (CHSL2RGB (hsl_Color)))
 #end
 
 //--------------------------------------

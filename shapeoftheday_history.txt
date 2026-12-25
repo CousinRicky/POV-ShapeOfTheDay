@@ -376,5 +376,6 @@ Vers.  Date         Comments
        2026-Nov-22  Sotd_Encode_color() is created to encode RGB to hhhsss.vvv.
        2026-Dec-13  Bug fix: the self-shadowing factor is applied to the grass
                     color.
+       2026-Dec-24  Sotd_Encode_HSL() is created to encode HSL to hhhsss.vvv.
 2.2    20??-???-??  The grass self-shadowing factor is darkened, based on tests
                     with physically-modeled grass.

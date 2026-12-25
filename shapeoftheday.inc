@@ -1,4 +1,4 @@
-/* shapeoftheday.inc version 2.2-alpha.20261213  2026-Dec-13
+/* shapeoftheday.inc version 2.2-alpha.20261224  2026-Dec-24
  * Persistence of Vision Raytracer scene description include file
  * A proposed POV-Ray Object Collection module
  *
@@ -18,7 +18,7 @@
  * visit https://www.gnu.org/licenses/lgpl-3.0.html for the text
  * of the GNU Lesser General Public License version 3.
  *
- * Version 2.2-alpha.20261213  2026-Dec-13
+ * Version 2.2-alpha.20261224  2026-Dec-24
  *
  * See shapeoftheday_history.txt for development history.
  *
@@ -28,7 +28,7 @@
 #ifndef (ShapeOfTheDay_Inc_Temp) #declare ShapeOfTheDay_Inc_Temp = version;
 #version max (3.5, min (3.8, version)); // Bracket the POV version.
 #declare SHAPEOFTHEDAY_VERSION = 2.2;
-#declare SOTD__S_INCV = "-alpha.20261213"
+#declare SOTD__S_INCV = "-alpha.20261224"
 
 #declare SHAPEOFTHEDAY_S_VERSION = concat
 ( str (floor (SHAPEOFTHEDAY_VERSION * 10) / 10, 0, 1),
