@@ -1,4 +1,4 @@
-/* shapeoftheday.inc version 2.2-alpha.20261224  2026-Dec-24
+/* shapeoftheday.inc version 2.2-alpha.20261231  2026-Dec-31
  * Persistence of Vision Raytracer scene description include file
  * A proposed POV-Ray Object Collection module
  *
@@ -18,7 +18,7 @@
  * visit https://www.gnu.org/licenses/lgpl-3.0.html for the text
  * of the GNU Lesser General Public License version 3.
  *
- * Version 2.2-alpha.20261224  2026-Dec-24
+ * Version 2.2-alpha.20261231  2026-Dec-31
  *
  * See shapeoftheday_history.txt for development history.
  *
@@ -28,7 +28,7 @@
 #ifndef (ShapeOfTheDay_Inc_Temp) #declare ShapeOfTheDay_Inc_Temp = version;
 #version max (3.5, min (3.8, version)); // Bracket the POV version.
 #declare SHAPEOFTHEDAY_VERSION = 2.2;
-#declare SOTD__S_INCV = "-alpha.20261224"
+#declare SOTD__S_INCV = "-alpha.20261231"
 
 #declare SHAPEOFTHEDAY_S_VERSION = concat
 ( str (floor (SHAPEOFTHEDAY_VERSION * 10) / 10, 0, 1),
@@ -116,8 +116,23 @@
 //----------------- lighting and colors --------------------
 
 // Light-and-shadow adjustments:
-#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.88);
 #declare SOTD__FAKE_FOREST_SHADE = (sotd__Debug_shade? 1: 0.55);
+#declare SOTD__GRASS_NALTS = 10; // number of solar altitudes sampled
+#declare SOTD__GRASS_NAZIMS = 7; // number of solar azimuths sampled
+#declare sotd__Grass_altitudes = array [SOTD__GRASS_NALTS]
+{ 1, 3, 6, 10, 15, 30, 45, 60, 75, 90,
+}
+// Sampled from BDC grass renders; may be overly precise:
+#declare sotd__Grass_shades = array [SOTD__GRASS_NAZIMS][SOTD__GRASS_NALTS]
+{ { 0.574, 1.084, 1.251, 1.256, 1.214, 1.056, 0.932, 0.834, 0.750, 0.669, },
+  { 0.500, 0.842, 1.034, 1.110, 1.122, 0.994, 0.896, 0.814, 0.741, 0.669, },
+  { 0.382, 0.628, 0.767, 0.833, 0.854, 0.835, 0.792, 0.752, 0.712, 0.669, },
+  { 0.238, 0.379, 0.466, 0.517, 0.552, 0.621, 0.654, 0.667, 0.671, 0.669, },
+  { 0.125, 0.182, 0.225, 0.264, 0.305, 0.425, 0.518, 0.583, 0.631, 0.669, },
+  { 0.065, 0.082, 0.102, 0.126, 0.160, 0.295, 0.424, 0.522, 0.600, 0.669, },
+  { 0.049, 0.058, 0.070, 0.085, 0.112, 0.249, 0.389, 0.497, 0.588, 0.669, },
+}
+#declare SOTD__GRASS_SHADE = (sotd__Debug_shade? 1: 0.88); //@@ OBSOLETE?
 
 // Diffuse 1.0 pigment colors:
 #macro Sotd__C2V (C) <C.red, C.green, C.blue> #end
@@ -700,6 +715,7 @@
   #ifndef (sotd_Cloudy) #declare sotd_Cloudy = 0.5; #end
   #ifndef (sotd_xClouds) #declare sotd_xClouds = 0; #end
   #ifndef (sotd_zClouds) #declare sotd_zClouds = 0; #end
+  #ifndef (sotd_rGrass) #declare sotd_rGrass = 0; #end
   #ifndef (sotd_Quality) #declare sotd_Quality = 2; #end
   #ifndef (sotd_Setting) #declare sotd_Setting = SOTD_INDOORS_CLOSED; #end
   #switch (sotd_Setting)
@@ -978,7 +994,7 @@
  // sotd_c_Wallpaper = average color of wallpaper
   #ifdef (sotd_p_Wall)
     #local sotd_fn_Wall = function { pigment { sotd_p_Wall } }
-    #local sotd_Rnd = seed(0);
+    #local sotd_Rnd = seed(97);
     #local sotd_c_Wallpaper = color 0;
     #local sotd_I = 0;
     #while (sotd_I < 1000)
@@ -1633,6 +1649,7 @@
     Sotd__EchoF ("FOV", sotd_FOV, 6, yes)
     Sotd__Echo_wall ("Front", sotd_Front)
     Sotd__EchoF ("Gloss", sotd_Gloss, 6, yes)
+    Sotd__EchoF ("rGrass", sotd_rGrass, 6, yes)
     Sotd__EchoF ("Height", sotd_Height, 6, yes)
     Sotd__EchoF ("Hills_max", sotd_Hills_max, 6, yes)
     Sotd__EchoF ("Hills_param", sotd_Hills_param, 6, yes)
@@ -2635,6 +2652,44 @@
     translate sotd_v_Room_size * z
   }
 #end // Sotd__Build_wall
+
+/***********************************************************
+ * Returns true if grass radius is positive and Ben Chambers' grass is
+ * available; false otherwise.
+ */
+#macro Sotd__Check_grass()
+( #if (sotd_rGrass <= 0)
+    false
+  #else
+    #if (file_exists ("Grass.inc")) // how it was named on lib.povray.org
+      #local sotd_s_Grass = "Grass.inc"
+    #else #if (file_exists ("grass.inc")) // future-proofing
+      #local sotd_s_Grass = "grass.inc"
+    #end
+      #local sotd_s_Grass = ""
+    #end
+    #if (strlen (sotd_s_Grass) = 0)
+      #warning "Grass.inc not found; sotd_rGrass will have no effect."
+      false
+    #else
+      #include sotd_s_Grass
+      #if (!defined (bdc_grass))
+        #warning concat
+        ( "File ", sotd_s_Grass, " does not appear to be from the Object",
+          " Collection; sotd_rGrass will have no effect."
+        )
+        #warning concat
+        ( "Please insure that ", sotd_s_Grass,
+          " is the version written by Ben Chambers."
+        )
+        false
+      #else
+        true
+      #end
+    #end
+  #end
+)
+#end
 
 /***********************************************************
  * Transforms a linear value to a triangular distribution (because the
@@ -3816,6 +3871,61 @@ Sotd__Get_settings (no) //Check settings immediately upon #include.
       scale sotd__Scale
       translate -sotd_Microspace * y
     }
+   //+++++ physical grass +++++++
+    #if (Sotd__Check_grass())
+      #local sotd_Rnd = seed (101);
+      #local sotd_fn_Wind = function { 8 }
+      #local SOTD_NDIRS = 7;
+      #local sotd_Sod = union // a 2x2 meters square sod
+      { union // lush green blades
+        { #for (I, 1, SOTD_NDIRS)
+            bdc_grass
+            ( <-100, 0, -100>, <100, 0, 100>, 0.61 / SOTD_NDIRS, 0.7, 9, 10,
+              -8 * y, vrotate (x, ((I + 0.25) * 360 / SOTD_NDIRS) * y),
+              sotd_fn_Wind, sotd_Rnd
+            )
+          #end
+          pigment { rgb SOTD__C_GRASS }
+          finish { sotd__f_Ground1 }
+        }
+        union // a smattering of brown blades
+        { #for (I, 1, SOTD_NDIRS)
+            bdc_grass
+            ( <-100, 0, -100>, <100, 0, 100>, 0.07 / SOTD_NDIRS, 0.7, 9, 10,
+              -8 * y, vrotate (x, ((I - 0.25) * 360 / SOTD_NDIRS) * y),
+              sotd_fn_Wind, sotd_Rnd
+            )
+          #end
+          pigment { rgb SOTD__C_BROWN }
+          finish { sotd__f_Ground1 }
+        }
+        polygon // soil
+        { 5, <100, 0, 100>, <100, 0, -100>, <-100, 0, -100>, <-100, 0, 100>,
+          <100, 0, 100>
+          pigment { rgb SOTD__C_DIRT }
+          finish
+          { diffuse 1 ambient sotd_c_Ground_ambient * 0.13
+            #if (version >= 3.7) emission 0 #end
+          }
+        }
+      }
+      #local sotd_Grid = max (0, floor (sotd_rGrass - 0.5));
+      union
+      { #local sotd_Z = -sotd_Grid;
+        #while (sotd_Z <= sotd_Grid)
+          #local sotd_X = -sotd_Grid;
+          #while (sotd_X <= sotd_Grid)
+            #if (vlength (<sotd_X, 0, sotd_Z>) <= sotd_rGrass)
+              object { sotd_Sod translate <sotd_X, 0, sotd_Z> * 100 }
+            #end
+            #local sotd_X = sotd_X + 2;
+          #end
+          #local sotd_Z = sotd_Z + 2;
+        #end
+        scale 1 / (sotd_Unit * 100)
+        translate (sotd_yPlain * sotd__Scale - sotd_Microspace * 0.999) * y
+      }
+    #end
 
    //+++++++++ hills ++++++++++++
     #if (sotd_Hills_max > 0)

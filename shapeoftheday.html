@@ -156,8 +156,10 @@ Please see the <a href="https://web.archive.org/web/20120419111948/http://lib.po
   (<a href="https://github.com/CousinRicky/POV-DeskLamp" target="_blank">DeskLamp mirror</a>), proposed for the POV-Ray Object Collection
 </ul>
 
-<p>ShapeOfTheDay will use this if it is in your library path:
+<p>ShapeOfTheDay will use these if they are in your library path:
 <ul>
+ <li><a href="https://lib.povray.org/searchcollection/index2.php?objectName=grass&amp;contributorTag=Chambers" target="_blank">Grass (Chambers)</a>
+  (<a href="https://github.com/LeForgeron/PovContributions/tree/master/grass/chambers%201.0" target="_blank">Grass mirror</a>), from the POV-Ray Object Collection
  <li><a href="https://lib.povray.org/searchcollection/index2.php?objectName=PipeMrg&amp;contributorTag=Tim%20A" target="_blank">PipeMrg</a>
   (<a href="https://github.com/LeForgeron/PovContributions/tree/master/pipemrg/tim%20a%202.0" target="_blank">PipeMrg mirror</a>), from the POV-Ray Object Collection
 </ul>
@@ -176,7 +178,9 @@ The files in this library may be safely stored in the same folder as other fully
 
 <p>The following prefixes, including any uppercase and lowercase variants, are reserved by ShapeOfTheDay and its prerequisites:
 <ul>
+ <li>bdc
  <li>DeskLamp
+ <li>grass
  <li>Lamp
  <li>PipeMrg
  <li>RE
@@ -570,6 +574,15 @@ and applied <em>in the following order</em>:
   <td><code>sotd_Gloss</code></td>
   <td>float</td>
   <td>The amount of gloss on the floor (0...1).</td>
+  <td>0</td>
+ </tr><tr>
+  <td><code>sotd_rGrass</code></td>
+  <td>float</td>
+  <td>The radius of physically-modeled grass.
+   This parameter can only be approximate, as the grass is laid down in square sods.
+   The grassy plain outside this area is simulated with a texture.
+   If Chamber’s <code>Grass.inc</code> is not in the library path, this parameter is ignored.
+  </td>
   <td>0</td>
  </tr><tr>
   <td><code>sotd_Hills_max</code></td>
@@ -2128,11 +2141,12 @@ See file <a href="shapeoftheday_history.txt"><code>shapeoftheday_history.txt</co
    </ul>
   </td>
  </tr><tr>
-  <td>2.2-&alpha;.20261224</td>
-  <td>2026 December 24</td>
+  <td>2.2-&alpha;.20261231</td>
+  <td>2026 December 31</td>
   <td>
    <ul>
     <li>Macros are added to convert colors to <var>hhhsss.vvv</var> format.
+    <li>A physical grass model can be used.
     <li>The grassy texture is darkened to better account for shadows among blades.
    </ul>
   </td>
